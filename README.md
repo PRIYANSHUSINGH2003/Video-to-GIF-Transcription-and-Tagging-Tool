@@ -1,150 +1,77 @@
-# Video to GIF Transcription and Tagging Tool
+# Video-to-GIF, Transcription & Tagging Tool
 
-![Project Banner](https://your-image-url.com/banner.png) <!-- Replace with your image URL -->
+A Python project for processing videos into GIFs and adding supporting media features. The repository contains a large Streamlit frontend, video/audio-processing utilities and a separate FastAPI backend scaffold.
 
-## 📖 Overview
+## Current project structure
 
-The **Video to GIF Transcription and Tagging Tool** allows users to convert video files into GIFs, transcribe audio, and generate relevant tags and captions. This versatile platform supports multiple video input sources and integrates functionalities for captioning, watermarking, and GIF uploading. The tool also utilizes advanced APIs for transcription and tagging, and incorporates payment and authentication features.
+```text
+backend/
+  app.py
+  auth.py
+  models.py
+  db.py
+  giphy_api.py
+  tenor_api.py
+  stripe_integration.py
+frontend/
+  main.py
+  streamlit_app.py
+  styles.css
+requirements.txt
+```
 
-## 🚀 Features
+## Frontend capabilities represented in the code
 
-- **Video Processing**: Upload, compress, resize, and trim videos.
-- **GIF Generation**: Create GIFs or stickers with customizable text, watermarks, and animations.
-- **Transcription**: Transcribe audio from videos using Anthropic's Claude model.
-- **Tagging**: Automatically generate tags and captions.
-- **Upload to GIPHY**: Option to upload generated GIFs to GIPHY.
-- **Multiple Input Sources**: Support for video files, YouTube links, and Google Photos.
-- **Subscription Management**: Integrate with Stripe for subscription handling.
-- **User Authentication**: Authenticate users with Google OAuth.
+- Load local videos and YouTube links
+- Convert and trim video clips
+- Generate GIFs and stickers
+- Resize/compress media
+- Add text and image watermarks
+- Extract audio and transcribe it with timestamps
+- Generate captions and tags with AI providers
+- Upload GIFs to supported services such as Tenor/GIPHY
+- Connect optional Google Photos and subscription/payment flows
 
-## 🛠 Installation
+Some external integrations require provider credentials and must be tested independently.
 
-1. **Clone the Repository**:
+## Stack
+
+- Python
+- Streamlit
+- OpenCV and MediaPipe
+- MoviePy and Pydub
+- yt-dlp / pytube
+- OpenAI and Anthropic SDKs
+- Google API client libraries
+- Stripe / PayPal SDKs
+- FastAPI backend scaffold
+
+## Local setup
+
+1. Clone the repository.
+2. Create a virtual environment.
+3. Install the listed frontend/media dependencies:
+
    ```bash
-   git clone https://github.com/your-repo/videotogif-public.git
-   cd videotogif
-2. **File Structure**:
+   python -m venv .venv
+   # Windows
+   .venv\Scripts\activate
+   # macOS / Linux
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+4. Configure provider credentials locally. The source reads `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` for AI-assisted features. Keep these in a local `.env` file or a secret manager and never commit them.
+5. Start the Streamlit interface:
+
    ```bash
-   /videotogif/
-   ├── backend/
-   │   ├── app.py               # FastAPI backend entry
-   │   ├── models.py            # Database models
-   │   ├── auth.py              # Authentication and authorization logic
-   │   ├── tenor_api.py         # Tenor API automation logic
-   │   ├── giphy_api.py         # GIPHY API logic
-   │   └── db.py                # Database connection
-   ├── frontend/
-   │   ├── streamlit_app.py      # Frontend file for Streamlit app
-   │   ├── main.py               # Core functionality (Video to GIF)
-   │   └── styles.css            # UI/UX styling for frontend
-   ├── .env                      # Environment variables
-   ├── requirements.txt          # Python dependencies
-   └── README.md                 # Project Documentation
-Create and Activate a Virtual Environment:
+   streamlit run frontend/streamlit_app.py
+   ```
 
-  bash
-  ```
-    Copy code
-    python -m venv venv
-    source venv/bin/activate  # On Windows: venv\Scripts\activate
-    Install Required Python Packages:
-  ```
-  bash
-  ```
-    Copy code
-    pip install -r requirements.txt
-    Set Up Environment Variables:
-  ```
-Create a .env file in the root directory and add the following:
+## Backend status and known gaps
 
-  env
-  ```
-    Copy code
-    ANTHROPIC_API_KEY=your_anthropic_api_key
-    OPENAI_API_KEY=your_openai_api_key
-    ALBUM_ID=your_google_photos_album_id
-    Set Google Photos API credentials in secret/credentials.json.
-  ```
-###⚙️ Usage
-Start the Application:
+The FastAPI backend is currently a scaffold: `/generate_gif/` returns a placeholder response, startup initialization is unfinished, and `backend/db.py` and `backend/giphy_api.py` are empty. The listed `requirements.txt` also does not currently include all backend dependencies. Do not present the backend routes or subscriptions as production-ready until these gaps are implemented and tested.
 
-  bash
-  ```
-  Copy code
-  streamlit run frontend/main.py
-  ```
-Select Input Source:
+## Security
 
-Upload Video File: Choose a video file from your local machine.
-YouTube Link: Provide a YouTube video URL.
-YouTube Channel: Enter a channel link and specify the number of videos to download.
-Google Photos: Authenticate with Google and select an album.
-Customize Your GIF:
-
-Set text options like font, size, color, shadow, and outline.
-Add a watermark if desired.
-Optionally upload GIFs to GIPHY.
-Generate and Download:
-
-Create GIFs based on your selections.
-Download the GIFs as a ZIP file.
-### 🔧 Development Tasks
-Understand Code Flow: Review and understand the existing code base.
-Redesign Backend: Refactor the backend code using FastAPI for smoother integration.
-Automate Tenor API: Implement automated GIF uploads to Tenor.
-Fix Edit Caption: Resolve issues with the Edit Caption functionality.
-Database Development: Create a database for user authentication, subscription management, and credit storage.
-Stripe Integration: Integrate Stripe for subscription handling and secure data connections.
-### 📝 Contributing
-We welcome contributions to enhance the tool. To contribute:
-
-### Fork the repository.
-Create a new branch (git checkout -b feature-branch).
-Commit your changes (git commit -am 'Add new feature').
-Push to the branch (git push origin feature-branch).
-Create a new Pull Request.
-📄 License
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-### 🌟 Acknowledgements
-Streamlit - For building the app interface.
-Anthropic's Claude - For advanced transcription.
-GIPHY - For GIF hosting.
-Stripe - For payment processing.
-Google Photos API - For accessing user albums.
-LottieFiles - For animations.
-
-### Key Elements:
-
-1. **Project Banner**: Add a project banner image at the top for a professional touch.
-2. **Features**: Highlight the main features of your tool.
-3. **Installation and Usage**: Provide clear instructions for getting started with the project.
-4. **Development Tasks**: Outline specific tasks and goals for contributors.
-5. **Contributing**: Encourage community involvement and provide a guide for contributing.
-6. **License**: Include licensing information.
-7. **Acknowledgements**: Credit any tools or libraries used.
-
-Replace placeholders such as image URLs and email addresses with actual values relevant to your project.
-
-https://github.com/user-attachments/assets/8e02b377-336b-4714-8aec-331be00b4cd7
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-   
-
-
-
-
+The tracked `.env` file has been removed from the current branch and local environment files are now ignored. Because Git history may still contain previous versions, revoke and regenerate any keys that were stored there.
